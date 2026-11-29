@@ -6,6 +6,10 @@ public class Item {
         this.id = id;
         collected = true;
     }
+
+    public String getID() {
+        return id;
+    }
     
     
     

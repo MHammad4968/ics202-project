@@ -1,36 +1,27 @@
 class Room {
     private String name;
-    private LinkedList<Room> rooms;
+    private LinkedList<Door> doors; // changed this from rooms to doors
     private LinkedList<Item> items;
-    private boolean locked; // will change later to be a whole Door class with more nuance
 
     public Room(String name) {
         this.name = name;
-        this.rooms = new LinkedList<>();
+        this.doors = new LinkedList<>();
         this.items = new LinkedList<>();
     } 
 
     // methods for initiating
-    public void addRoom(Room newRoom) {
-        rooms.addToTail(newRoom);
+    public void addDoor(Door newDoor) {
+        doors.addToTail(newDoor);
     }
 
     public void addItem(Item newItem) {
         items.addToTail(newItem);
     }
 
-    public void setLock(boolean flag) {
-        locked = flag;
-    }
-
-    public boolean isLocked() {
-        return locked;
-    }
-
     public void removeItem(String itemID) {
         LinkedList<Item>.SLLNode<Item> current = items.getHead();
         while (current != null) {
-            if (current.info != null && current.info.getId().equals(itemID)) {
+            if (current.info != null && current.info.getID().equals(itemID)) {
                 items.delete(current.info);
                 return;
             }
@@ -39,20 +30,47 @@ class Room {
     }
 
     public void listRooms() {
-        LinkedList<Room>.SLLNode<Room> root = rooms.getHead();
+        LinkedList<Door>.SLLNode<Door> root = doors.getHead();
         System.out.println("Connected rooms:");
         while (root != null) {
-            System.out.print(" - " + root.info.getName());
-            if (root.info.isLocked()) {
+            Door door = root.info;
+            Room other = door.getOtherRoom(this);
+            System.out.print(" - " + other.getName());
+            if (door.isLocked()) {
                 System.out.print(" [LOCKED]");
             }
             System.out.println();
-            root = root.next; // moved inside the loop
+            root = root.next;
         }
+    }
+
+    public Room translate(String roomName) {
+        LinkedList<Door>.SLLNode<Door> root = doors.getHead();
+        while (root != null) {
+            Door door = root.info;
+            Room other = door.getOtherRoom(this);
+            if (other.getName().equalsIgnoreCase(roomName)) {
+                return other;
+            }
+            root = root.next;
+        } 
+        return null;
+    }
+
+    public Door getDoorTo(String roomName) {
+        LinkedList<Door>.SLLNode<Door> root = doors.getHead();
+        while (root != null) {
+            Door door = root.info;
+            Room other = door.getOtherRoom(this);
+            if (other.getName().equalsIgnoreCase(roomName)) {
+                return door;
+            }
+            root = root.next;
+        }
+        return null;
     }
 
     public String getName() {
         return name;
     }
-    // missing room traversal and room connected checks
 }
