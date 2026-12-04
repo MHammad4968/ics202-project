@@ -35,6 +35,10 @@ public class main {
             } catch (InvalidCastleException e) {
                 System.out.println("Error: " + e.getMessage());
             }
+
+            for (int i = 0; i < 25; i++) {
+                // im not sure how castlegame will function
+            }
         }
         // Additional code to start the game can be added here
 
