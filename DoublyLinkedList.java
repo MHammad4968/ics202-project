@@ -55,16 +55,19 @@ public class DoublyLinkedList<T>{
         }
     }
 
-    public void insertAfter(T e,T e1){
-        DLLNode<T> newNode = new DLLNode<T>(e);
+    public void insertAfter(T e, T e1) {
         DLLNode<T> tmp = head;
-
-        while(!e1.equals(tmp.info))
+        while (tmp != null && !e1.equals(tmp.info))
             tmp = tmp.next;
-
+        if (tmp == null)
+            return;
+        if (tmp == tail) {
+            addToTail(e);
+            return;
+        }
+        DLLNode<T> newNode = new DLLNode<T>(e);
         newNode.next = tmp.next;
         newNode.prev = tmp;
-
         tmp.next = newNode;
         newNode.next.prev = newNode;
     }
@@ -111,32 +114,40 @@ public class DoublyLinkedList<T>{
         return e;
     }
 
-    public void deleteNode(T e1){
-
+    public void deleteNode(T e1) {
         DLLNode<T> tmp = head;
-
-        while(! e1.equals(tmp.info))
+        while (tmp != null && !e1.equals(tmp.info))
             tmp = tmp.next;
-
+        if (tmp == null)
+            return;
+        if (tmp == head) {
+            deleteFromHead();
+            return;
+        }
+        if (tmp == tail) {
+            deleteFromTail();
+            return;
+        }
         tmp.prev.next = tmp.next;
         tmp.next.prev = tmp.prev;
-        tmp.next = null; // optional
-        tmp.prev = null; // optional
+        tmp.next = null;
+        tmp.prev = null;
     }
 
 
     @Override
     public String toString() {
-        if(head == null)
+        if (head == null)
             return "[ ]";
-        String str = "[ ";
+        StringBuilder str = new StringBuilder("[ ");
         DLLNode<T> tmp = head;
-        while(tmp != null){
-            str += tmp.info + "  ";
+        while (tmp != null) {
+            str.append(tmp.info).append("  ");
             tmp = tmp.next;
         }
-        return str+"]";
+        return str.append("]").toString();
     }
+    
     public boolean find(T el) {
         DLLNode<T> tmp = head;
         while (tmp != null && !tmp.info.equals(el)){
