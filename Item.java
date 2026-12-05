@@ -1,21 +1,31 @@
 public class Item {
     private String id; //Item id
-    private boolean collected;
+    private String name; //Item name
     
-    public Item(String id){
+    public Item(String id, String name){
         this.id = id;
-        collected = true;
+        this.name = name;
     }
 
     public String getID() {
         return id;
     }
-    
-    
-    
 
+    public String getName() {
+        return name;
+    }
 
-
-
-
+    @Override
+    public String toString() {
+        return id + " - " + name;
+    }
 }
+    
+    
+    
+
+
+
+
+
+
