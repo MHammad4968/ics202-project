@@ -27,26 +27,20 @@ class CastleGame {
                 if (line.isEmpty() || line.startsWith("#")) {
                     continue;
                 }
-
                 String[] fields = line.split(",", -1);
-
                 for (int i = 0; i < fields.length; i++) {
                     fields[i] = fields[i].trim();
-
                     if (fields[i].isEmpty()) {
-                        throw new InvalidCastleException(
-                            "Empty field: " + line);
+                        throw new InvalidCastleException("Empty field: " + line);
                     }
                 }
                 records.addToTail(fields);
             }
             if (scanner.ioException() != null) {
-                throw new InvalidCastleException(
-                    "Error reading castle file.");
+                throw new InvalidCastleException("Error reading castle file.");
             }
         } catch (FileNotFoundException e) {
-            throw new InvalidCastleException(
-                "Castle file not found.");
+            throw new InvalidCastleException("Castle file not found.");
         }
         initializeRooms(records);
         initializeItems(records);
@@ -60,12 +54,10 @@ class CastleGame {
             String[] fields = current.info;
             if (fields[0].equals("ROOM")) {
                 if (fields.length != 2) {
-                    throw new InvalidCastleException(
-                        "Invalid ROOM record.");
+                    throw new InvalidCastleException("Invalid ROOM record.");
                 }
                 if (findRoom(fields[1]) != null) {
-                    throw new InvalidCastleException(
-                        "Duplicate room: " + fields[1]);
+                    throw new InvalidCastleException("Duplicate room: " + fields[1]);
                 }
                 rooms.addToTail(new Room(fields[1]));
             }
@@ -79,17 +71,14 @@ class CastleGame {
             String[] fields = current.info;
             if (fields[0].equals("ITEM")) {
                 if (fields.length != 4) {
-                    throw new InvalidCastleException(
-                        "Invalid ITEM record.");
+                    throw new InvalidCastleException("Invalid ITEM record.");
                 }
                 if (findItem(fields[1]) != null) {
-                    throw new InvalidCastleException(
-                        "Duplicate item: " + fields[1]);
+                    throw new InvalidCastleException("Duplicate item: " + fields[1]);
                 }
                 Room room = findRoom(fields[3]);
                 if (room == null) {
-                    throw new InvalidCastleException(
-                        "Unknown room: " + fields[3]);
+                    throw new InvalidCastleException("Unknown room: " + fields[3]);
                 }
                 Item item = new Item(fields[1], fields[2]);
                 items.addToTail(item);
@@ -105,26 +94,22 @@ class CastleGame {
             String[] fields = current.info;
             if (fields[0].equals("CONNECT")) {
                 if (fields.length != 3 && fields.length != 4) {
-                    throw new InvalidCastleException(
-                        "Invalid CONNECT record.");
+                    throw new InvalidCastleException("Invalid CONNECT record.");
                 }
                 Room roomA = findRoom(fields[1]);
                 Room roomB = findRoom(fields[2]);
                 if (roomA == null || roomB == null) {
-                    throw new InvalidCastleException(
-                        "Connection contains an unknown room.");
+                    throw new InvalidCastleException("Connection contains an unknown room.");
                 }
                 if (roomA == roomB ||
                     roomA.getDoorTo(roomB.getName()) != null) {
-                    throw new InvalidCastleException(
-                        "Invalid or duplicate connection.");
+                    throw new InvalidCastleException("Invalid or duplicate connection.");
                 }
                 String keyID = null;
                 if (fields.length == 4) {
                     keyID = fields[3];
                     if (findItem(keyID) == null) {
-                        throw new InvalidCastleException(
-                            "Unknown key: " + keyID);
+                        throw new InvalidCastleException("Unknown key: " + keyID);
                     }
                 }
                 Door door = new Door(roomA, roomB, keyID);
@@ -143,74 +128,59 @@ class CastleGame {
             switch (fields[0]) {
                 case "MISSION":
                     if (fields.length != 3) {
-                        throw new InvalidCastleException(
-                            "Invalid MISSION record.");
+                        throw new InvalidCastleException("Invalid MISSION record.");
                     }
                     if (fields[1].equals("COLLECT")) {
                         if (findMissionIndex(fields[2]) != -1) {
-                            throw new InvalidCastleException(
-                                "Duplicate collection mission: " + fields[2]);
+                            throw new InvalidCastleException("Duplicate collection mission: " + fields[2]);
                         }
                         if (findItem(fields[2]) == null) {
-                            throw new InvalidCastleException(
-                                "Unknown mission item.");
+                            throw new InvalidCastleException("Unknown mission item.");
                         }
                     } else if (fields[1].equals("REACH")) {
                         if (findRoom(fields[2]) == null) {
-                            throw new InvalidCastleException(
-                                "Unknown mission room.");
+                            throw new InvalidCastleException("Unknown mission room.");
                         }
                     } else {
-                        throw new InvalidCastleException(
-                            "Unknown mission type.");
+                        throw new InvalidCastleException("Unknown mission type.");
                     }
-                    missions = Arrays.copyOf(
-                        missions, missions.length + 1);
-
+                    missions = Arrays.copyOf(missions, missions.length + 1);
                     missions[missions.length - 1] =
                         new Mission(fields[1], fields[2]);
-
                     break;
                 case "START":
                     if (fields.length != 2 ||
                         currentRoom != null) {
-                        throw new InvalidCastleException(
-                            "Invalid START record.");
+                        throw new InvalidCastleException("Invalid START record.");
                     }
                     currentRoom = findRoom(fields[1]);
                     if (currentRoom == null) {
-                        throw new InvalidCastleException(
-                            "Unknown starting room.");
+                        throw new InvalidCastleException("Unknown starting room.");
                     }
                     break;
                 case "EXIT":
                     if (fields.length != 2 ||
                         exitRoom != null) {
-                        throw new InvalidCastleException(
-                            "Invalid EXIT record.");
+                        throw new InvalidCastleException("Invalid EXIT record.");
                     }
                     exitRoom = findRoom(fields[1]);
                     if (exitRoom == null) {
-                        throw new InvalidCastleException(
-                            "Unknown exit room.");
+                        throw new InvalidCastleException("Unknown exit room.");
                     }
                     break;
                 case "MOVES":
                     if (fields.length != 2 ||
                         initialMoves != 0) {
-                        throw new InvalidCastleException(
-                            "Invalid MOVES record.");
+                        throw new InvalidCastleException("Invalid MOVES record.");
                     }
                     try {
                         movesRemaining =
                             Integer.parseInt(fields[1]);
                     } catch (NumberFormatException e) {
-                        throw new InvalidCastleException(
-                            "Invalid move budget.");
+                        throw new InvalidCastleException("Invalid move budget.");
                     }
                     if (movesRemaining <= 0) {
-                        throw new InvalidCastleException(
-                            "Moves must be positive.");
+                        throw new InvalidCastleException("Moves must be positive.");
                     }
                     initialMoves = movesRemaining;
                     break;
@@ -219,37 +189,29 @@ class CastleGame {
                 case "CONNECT":
                     break;
                 default:
-                    throw new InvalidCastleException(
-                        "Unknown record: " + fields[0]);
+                    throw new InvalidCastleException("Unknown record: " + fields[0]);
             }
             current = current.next;
         }
         if (currentRoom == null || exitRoom == null ||
             movesRemaining <= 0 || missions.length == 0) {
-            throw new InvalidCastleException(
-                "Missing required castle information.");
+            throw new InvalidCastleException("Missing required castle information.");
         }
         if (currentRoom == exitRoom) {
-            throw new InvalidCastleException(
-                "Starting room and exit room cannot be the same.");
+            throw new InvalidCastleException("Starting room and exit room cannot be the same.");
         }
         Mission lastMission = missions[missions.length - 1];
         for (int i = 0; i < missions.length - 1; i++) {
             if (missions[i].getType().equals("REACH") &&
                 findRoom(missions[i].getTarget()) == exitRoom) {
-                throw new InvalidCastleException(
-                    "Reaching the exit must be the final mission.");
+                throw new InvalidCastleException("Reaching the exit must be the final mission.");
             }
         }
         if (!lastMission.getType().equals("REACH") ||
             findRoom(lastMission.getTarget()) != exitRoom) {
-            throw new InvalidCastleException(
-                "Final mission must be reaching the exit.");
+            throw new InvalidCastleException("Final mission must be reaching the exit.");
         }
-        System.out.println("Castle loaded successfully: "
-            + rooms.size() + " rooms, "
-            + items.size() + " items, "
-            + missions.length + " missions.");
+        System.out.println("Castle loaded successfully: " + rooms.size() + " rooms, " + items.size() + " items, " + missions.length + " missions.");
     }
 
     private Room findRoom(String roomName) {
@@ -500,15 +462,10 @@ class CastleGame {
 
     public void showResult() {
         if (isWon()) {
-            System.out.println(
-                "Congratulations! You escaped the castle.");
-            System.out.println("Missions completed: "
-                + getCompletedMissions() + "/"
-                + getTotalMissions());
-            System.out.println("Actions used: "
-                + getActionsUsed());
-            System.out.println("Moves remaining: "
-                + movesRemaining);
+            System.out.println("Congratulations! You escaped the castle.");
+            System.out.println("Missions completed: " + getCompletedMissions() + "/" + getTotalMissions());
+            System.out.println("Actions used: " + getActionsUsed());
+            System.out.println("Moves remaining: " + movesRemaining);
             System.out.println("Score: " + getScore());
         } 
         else if (isLost()) {
@@ -519,7 +476,6 @@ class CastleGame {
 
     
 }
-
 
 class InvalidCastleException extends Exception {
     InvalidCastleException(String message) {

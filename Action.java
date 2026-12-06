@@ -5,8 +5,7 @@ public class Action {
     private Door door;
     private int previousMissionIndex;
 
-    public Action(String type, Room previousRoom, 
-                  Item item, Door door, int previousMissionIndex) {
+    public Action(String type, Room previousRoom, Item item, Door door, int previousMissionIndex) {
         this.type = type;
         this.previousRoom = previousRoom;
         this.item = item;

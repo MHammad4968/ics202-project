@@ -4,7 +4,7 @@ public class LinkedList<T> {
     public class SLLNode<T> {
         public T info;
         public SLLNode<T> next;
-
+        
         public SLLNode() {
             this(null, null);
         }
