@@ -1,7 +1,7 @@
 public class Mission {
     
-    private String type;
-    private String target;
+    private String type;  // collect or reach
+    private String target; // collect what item or reach what destination
     
     public Mission(String type, String target) {
         this.type = type;

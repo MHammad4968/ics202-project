@@ -21,7 +21,7 @@ class Room {
     public void removeItem(String itemID) {
         LinkedList<Item>.SLLNode<Item> current = items.getHead();
         while (current != null) {
-            if (current.info != null && current.info.getID().equals(itemID)) {
+            if (current.info != null && current.info.getID().equalsIgnoreCase(itemID)) {
                 items.delete(current.info);
                 return;
             }
@@ -29,18 +29,18 @@ class Room {
         }
     }
 
-    public Item getItem(String itemID) {
+    public Item getItem(String itemID) { // traverses list to get requested item
     LinkedList<Item>.SLLNode<Item> current = items.getHead();
     while (current != null) {
-        if (current.info.getID().equals(itemID)) {
+        if (current.info.getID().equalsIgnoreCase(itemID)) {
             return current.info;
         }
-        current = current.next;
+        current = current.next; 
         }
     return null;
     }
 
-    public void listItems() {
+    public void listItems() { // traverse to list items
     System.out.println("Items in this room:");
     if (items.isEmpty()) {
         System.out.println("None");
@@ -53,7 +53,7 @@ class Room {
         }
     }
 
-    public void listRooms() {
+    public void listRooms() { // traverse to list rooms, adds [LOCKED] if locked
         LinkedList<Door>.SLLNode<Door> root = doors.getHead();
         System.out.println("Connected rooms:");
         while (root != null) {
@@ -68,7 +68,7 @@ class Room {
         }
     }
 
-    public Room translate(String roomName) {
+    public Room translate(String roomName) { // converts string roomname into room object
         LinkedList<Door>.SLLNode<Door> root = doors.getHead();
         while (root != null) {
             Door door = root.info;
@@ -81,7 +81,7 @@ class Room {
         return null;
     }
 
-    public Door getDoorTo(String roomName) {
+    public Door getDoorTo(String roomName) { // gets the door connected to this door
         LinkedList<Door>.SLLNode<Door> root = doors.getHead();
         while (root != null) {
             Door door = root.info;

@@ -1,8 +1,8 @@
 class Door {
     private Room prevRoom;
     private Room newRoom;
-    private boolean locked;
-    private String requiredKeyID;
+    private boolean locked; // locked both ways
+    private String requiredKeyID; // if key needed
 
     public Door(Room newPrev, Room newNew, String requiredKeyID) {
         prevRoom = newPrev;
@@ -12,10 +12,10 @@ class Door {
     }
 
     public boolean canUnlock(Item key) {
-        return locked && key != null && requiredKeyID.equals(key.getID());
+        return locked && key != null && requiredKeyID.equalsIgnoreCase(key.getID());
     }
 
-    public boolean unlockDoor(Item key) {
+    public boolean unlockDoor(Item key) { 
         if (canUnlock(key)) {
             locked = false;
             return true;
@@ -33,7 +33,8 @@ class Door {
         return newRoom;
     }
 
-    public Room getOtherRoom(Room current) {
+    public Room getOtherRoom(Room current) { // since there is a prevRoom and newRoom always set for this door
+                                            // we check the current room whether it's previous or newRoom to ground ourselves
         if (current == prevRoom) {
             return newRoom;
         } else {

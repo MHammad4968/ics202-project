@@ -10,10 +10,10 @@ public class Leaderboard {
     public void addScore(String playerName, int score) {
         addPlayer(playerName, score);
     }
-    
+    // addscore and add player are the same.
     public void addPlayer(String name, int score) {
         if (players.isFull()) {
-            maxHeap<Pair> newHeap = 
+            maxHeap<Pair> newHeap =  // stored in a heap to keep the max score at the top.
                 new maxHeap<>(players.getCapacity() * 2);
             while (!players.isEmpty()) {
                 newHeap.insert(players.dequeue());
@@ -38,7 +38,7 @@ public class Leaderboard {
         System.out.println("Rank\tName\tScore");
         while (!players.isEmpty()) {
             Pair player = players.dequeue();
-            position++;
+            position++; // keep track of position for leaderboard rankings
             if (player.score != previousScore) {
                 rank = position;
             }
@@ -54,7 +54,7 @@ public class Leaderboard {
 
 
 
-class Pair implements Comparable<Pair> {
+class Pair implements Comparable<Pair> { // class contains both the playername and score
     String name;
     int score;
 
