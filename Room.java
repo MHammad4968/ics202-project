@@ -29,6 +29,30 @@ class Room {
         }
     }
 
+    public Item getItem(String itemID) {
+    LinkedList<Item>.SLLNode<Item> current = items.getHead();
+    while (current != null) {
+        if (current.info.getID().equals(itemID)) {
+            return current.info;
+        }
+        current = current.next;
+        }
+    return null;
+    }
+
+    public void listItems() {
+    System.out.println("Items in this room:");
+    if (items.isEmpty()) {
+        System.out.println("None");
+        return;
+        }
+    LinkedList<Item>.SLLNode<Item> current = items.getHead();
+    while (current != null) {
+        System.out.println(" - " + current.info);
+        current = current.next;
+        }
+    }
+
     public void listRooms() {
         LinkedList<Door>.SLLNode<Door> root = doors.getHead();
         System.out.println("Connected rooms:");

@@ -7,24 +7,44 @@ public class Leaderboard {
         numPlayers = 0;
     }
 
+    public void addScore(String playerName, int score) {
+        addPlayer(playerName, score);
+    }
+    
     public void addPlayer(String name, int score) {
         if (players.isFull()) {
-            maxHeap<Pair> newHeap = new maxHeap<>(players.getHeapSize() * 2);
-            for (int i = 1; i <= players.getHeapSize(); i++) {
-                newHeap.insert(players.peek());
-                players.dequeue();
+            maxHeap<Pair> newHeap = 
+                new maxHeap<>(players.getCapacity() * 2);
+            while (!players.isEmpty()) {
+                newHeap.insert(players.dequeue());
             }
             players = newHeap;
         }
+        players.insert(new Pair(name, score));
         numPlayers++;
     }
 
     public void displayLeaderboard() {
         System.out.println("Leaderboard:");
-        maxHeap<Pair> tempHeap = new maxHeap<>(players.getHeapSize());
+        if (players.isEmpty()) {
+            System.out.println("No scores recorded yet.");
+            return;
+        }
+        maxHeap<Pair> tempHeap = 
+            new maxHeap<>(players.getCapacity());
+        int position = 0;
+        int rank = 0;
+        int previousScore = -1;
+        System.out.println("Rank\tName\tScore");
         while (!players.isEmpty()) {
             Pair player = players.dequeue();
-            System.out.println(player.name + ": " + player.score);
+            position++;
+            if (player.score != previousScore) {
+                rank = position;
+            }
+            System.out.println(rank + "\t" + player.name 
+                            + "\t" + player.score);
+            previousScore = player.score;
             tempHeap.insert(player);
         }
         players = tempHeap;
@@ -45,6 +65,9 @@ class Pair implements Comparable<Pair> {
 
     @Override
     public int compareTo(Pair other) {
-        return Integer.compare(other.score, this.score);
+        if (this.score != other.score) {
+            return Integer.compare(this.score, other.score);
+        }
+        return other.name.compareToIgnoreCase(this.name);
     }
 }

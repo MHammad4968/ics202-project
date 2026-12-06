@@ -42,6 +42,10 @@ public class maxHeap<T extends Comparable<T>> {
         return this.heap[1];
     }
 
+    public int getCapacity() {
+        return this.capacity;
+    }
+
     public int getHeapSize() {
         return this.heapSize;
     }
@@ -49,13 +53,17 @@ public class maxHeap<T extends Comparable<T>> {
     private void percolateUp(int idx) {
         while (idx > 1) {
             int pidx = idx / 2;
-            T temp;
+
             if (heap[pidx].compareTo(heap[idx]) < 0) {
-                temp = heap[pidx];
+                T temp = heap[pidx];
                 heap[pidx] = heap[idx];
                 heap[idx] = temp;
+
+                idx = pidx;
+                } 
+            else {
+                break;
             }
-            idx = pidx;
         }
     }
 
